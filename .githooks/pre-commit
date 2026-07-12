@@ -1,6 +1,20 @@
 #!/bin/sh
 set -eu
 
+author_email=$(git var GIT_AUTHOR_IDENT | sed -n 's/.*<\([^>]*\)>.*/\1/p')
+committer_email=$(git var GIT_COMMITTER_IDENT | sed -n 's/.*<\([^>]*\)>.*/\1/p')
+
+for commit_email in "${author_email}" "${committer_email}"; do
+  case "${commit_email}" in
+    *@users.noreply.github.com) ;;
+    *)
+      echo "pre-commit: author and committer must use a GitHub noreply email." >&2
+      echo "pre-commit: configure it with the command documented in CONTRIBUTING.md." >&2
+      exit 1
+      ;;
+  esac
+done
+
 python3 scripts/repo_check.py
 python3 -m unittest discover -s tests -p 'test_*.py'
 git diff --cached --check

@@ -2,16 +2,17 @@
 
 [English](CONTRIBUTING.md)
 
-这是一个 private、单一所有者仓库。无论变更来自本地编辑、issue 还是所有者的直接请求，都适用同一流程。
+这是一个 public、单一所有者仓库。无论变更来自本地编辑、issue 还是所有者的直接请求，都适用同一流程。
 
 ## 编辑前准备
 
 1. 使用独立的本地 clone，且 clone 不得位于 OneDrive 同步目录内。
 2. 从 GitHub fetch，并更新本地默认分支。
-3. 每次新 clone 后运行一次 `git config core.hooksPath .githooks`，启用仓库自带的 pre-commit hook。
-4. 修改文件前，确认无关的本地工作已妥善保留。
-5. 创建名称清楚的短生命周期分支，例如 `docs/clarify-evidence-rule` 或 `chore/update-governance`。
-6. 同一分支同时只在一台设备上编辑；把分支转移到其他设备时，GitHub 是唯一渠道。
+3. 每次新 clone 后，先运行 `noreply_email=$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')`，再运行 `git config user.email "$noreply_email"`，配置仅作用于本仓库的 GitHub `noreply` 地址。
+4. 运行一次 `git config core.hooksPath .githooks`，启用会拒绝实际 author 或 committer identity 使用非 `noreply` 邮箱的版本化 pre-commit hook。
+5. 修改文件前，确认无关的本地工作已妥善保留。
+6. 创建名称清楚的短生命周期分支，例如 `docs/clarify-evidence-rule` 或 `chore/update-governance`。
+7. 同一分支同时只在一台设备上编辑；把分支转移到其他设备时，GitHub 是唯一渠道。
 
 对于范围明确的小改动，可以不创建 issue。若需先确定范围、受影响投影或验收标准，则使用相应的文档变更 issue form。
 
@@ -63,7 +64,8 @@
 - Pengfei 文件及任何源自 Pengfei 的材料永不纳入。不得把它们用作示例、附件、来源、fixture 或备份内容。
 - 不得添加凭据、access key、secret、session 数据或真实 token 值。确需展示值的形状时，使用 `<TOKEN>` 等明显占位符。
 - 不得把 OneDrive 冲突文件、同步元数据、导出文件或备份归档加入工作树。
-- 不得把仓库内容移入 public repository、public issue、公开代码片段或公开 artifact。
+- 仓库内容与全部 GitHub 协作界面均应视为公开。不得添加个人联系方式、非公开的第三方或雇主信息、private archive 材料，或任何未经批准公开的内容。
+- 每个 author 与 committer identity 都必须使用仅作用于本仓库的 GitHub `noreply` 地址；不得在 Git 历史中暴露个人或工作邮箱。hook 检查本地 commit，必需 CI 会独立扫描每次 Pull Request 或 push 引入的全部 commit，因此绕过 hook 也不能获得合并授权。
 - 变更范围应限于个人偏好治理及其配套仓库控制。
 
 ## 本地验证

@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-本私有仓库采用 GitHub-first 模式，用于治理 Jiaqi Zhang 的用户偏好源文档及其运行时投影。仓库名为 `jiaqi-zhangjq/zhangjq-user-preference`，且必须始终保持 private。
+本公开仓库采用 GitHub-first 模式，用于治理 Jiaqi Zhang 的用户偏好源文档及其运行时投影。受维护仓库为 `jiaqi-zhangjq/zhangjq-user-preference`；公开前的历史保留在一个独立的 private archive 中。
 
 ## 运行模式
 
@@ -32,7 +32,7 @@
 - Pengfei 文件及任何源自 Pengfei 的材料永不纳入本仓库。此禁令覆盖工作文件、附件、导出文件、备份、示例和复制的段落。
 - 不得提交凭据、access key、secret、session 数据或真实 token 值。示例确需类似凭据的值时，必须使用一眼可辨的占位符。
 - OneDrive 元数据、冲突副本、临时导出文件和备份归档均须留在工作树之外。
-- 仓库必须保持 private；不得公开发布、镜像、fork 到 public namespace，或把仓库内容附到公开 issue。
+- 每个已提交文件、issue、Pull Request、workflow log 和 artifact 均应视为公开内容。不得添加未经批准公开的信息，也不得把 private archive 中的内容移入任何公开协作界面。
 
 若在合并前发现被排除材料，应先从分支移除并重新运行验证。若材料已进入默认分支或远端历史，应停止继续传播，完成有计划的仓库历史清理后再恢复正常变更。
 
@@ -48,14 +48,21 @@
 ## 变更流程
 
 1. 从 GitHub 更新本地默认分支，并创建一个短生命周期分支。
-2. 每次新 clone 后，先执行一次以下命令，启用仓库自带的 pre-commit hook：
+2. 每次新 clone 后，配置仅作用于本仓库的 GitHub `noreply` commit email：
+
+   ```bash
+   noreply_email=$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')
+   git config user.email "$noreply_email"
+   ```
+
+3. 执行一次以下命令，启用仓库自带的 pre-commit hook；它会在每次 commit 前检查实际生效的 author 与 committer identity：
 
    ```bash
    git config core.hooksPath .githooks
    ```
 
-3. 只做最小且完整的变更；在同一分支中更新所有受影响的语言配对与运行时投影。
-4. 运行本地质量门禁：
+4. 只做最小且完整的变更；在同一分支中更新所有受影响的语言配对与运行时投影。
+5. 运行本地质量门禁：
 
    ```bash
    python3 scripts/repo_check.py
@@ -63,10 +70,10 @@
    git diff --check
    ```
 
-5. 使用英文或中文模板创建 Pull Request。
-6. 完成单人自审，等待必需检查 `docs-quality` 通过，并解决全部 review conversation。
-7. 使用 squash merge 合并；必需检查失败或缺失时不得合并。
-8. 在任一设备开始下一项变更前，先 pull 已合并的默认分支。
+6. 使用英文或中文模板创建 Pull Request。
+7. 完成单人自审，等待必需检查 `docs-quality` 通过，并解决全部 review conversation。
+8. 使用 squash merge 合并；必需检查失败或缺失时不得合并。
+9. 在任一设备开始下一项变更前，先 pull 已合并的默认分支。
 
 写作规则见 [CONTRIBUTING.CN.md](CONTRIBUTING.CN.md)，审核门禁见 [REVIEW_PROCESS.CN.md](REVIEW_PROCESS.CN.md)。
 
@@ -77,6 +84,7 @@
 - 所有变更通过 Pull Request 进入；
 - 必需批准数为 `0`；
 - 必需 status check 为 `docs-quality`；
+- `docs-quality` 会扫描每次 Pull Request 或 push 引入的全部 commit，检查 author 或 committer 是否使用了非 `noreply` 邮箱；
 - 合并前必须解决全部 review conversation；
 - squash merge 是唯一允许的合并方式。
 
