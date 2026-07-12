@@ -1,0 +1,18 @@
+# Local operating-system and editor state
+.DS_Store
+/.obsidian/workspace*.json
+*.swp
+*.swo
+*.tmp
+*.temp
+*~
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Explicitly excluded source document
+/User_Preference_Pengfei_Leon_Ye_06032026.md

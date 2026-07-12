@@ -1,0 +1,63 @@
+name: 文档变更（中文）
+description: 提议对偏好源文档、运行时投影或治理文档进行配对变更。
+title: "[文档变更] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本表单用于在编辑前明确预期结果。实际实施仍须通过配对 Pull Request 和仓库质量门禁。
+  - type: input
+    id: outcome
+    attributes:
+      label: 预期结果
+      description: 说明本次变更应产生的决策或文档结果。
+      placeholder: 明确……
+    validations:
+      required: true
+  - type: textarea
+    id: affected_files
+    attributes:
+      label: 受影响文件与配对
+      description: 列出源文档、中英文文件及受影响的运行时投影。
+      placeholder: |
+        源文档：
+        中英文配对：
+        运行时投影：
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 说明哪些可观察条件满足后，变更才算完成。
+    validations:
+      required: true
+  - type: textarea
+    id: differences
+    attributes:
+      label: 平台特定差异
+      description: 解释必要的源文档—投影差异；如无则填写“无”。
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: 仓库边界
+      options:
+        - label: 我会同时更新每个受影响 Markdown 文档的中英文配对。
+          required: true
+        - label: 我会保留 `User_Preference_Jiaqi_Zhang_06042026.md`，继续作为未配对的 legacy English checkpoint。
+          required: true
+        - label: 我不会纳入 Pengfei 文件或任何源自 Pengfei 的材料。
+          required: true
+        - label: 我不会纳入凭据、secret、session 数据或真实 token 值。
+          required: true
+        - label: 我会使用 GitHub 而非 OneDrive 在设备间同步活动工作。
+          required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: 风险或未决问题
+      description: 如无已知未决事项，填写“无”。
+    validations:
+      required: true

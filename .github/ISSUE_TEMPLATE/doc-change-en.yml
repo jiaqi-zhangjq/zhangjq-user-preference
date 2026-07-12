@@ -1,0 +1,63 @@
+name: Document change (English)
+description: Propose a paired change to preference, projection, or governance documents.
+title: "[Document change] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to define the outcome before editing. Implementation still requires a paired pull request and the repository quality gate.
+  - type: input
+    id: outcome
+    attributes:
+      label: Intended outcome
+      description: State the decision or document result this change should produce.
+      placeholder: Clarify...
+    validations:
+      required: true
+  - type: textarea
+    id: affected_files
+    attributes:
+      label: Affected files and pairs
+      description: List the source document, both language files, and any runtime projections.
+      placeholder: |
+        Source:
+        English/Chinese pair:
+        Runtime projections:
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Describe observable conditions for considering the change complete.
+    validations:
+      required: true
+  - type: textarea
+    id: differences
+    attributes:
+      label: Platform-specific differences
+      description: Explain any necessary source-to-projection difference, or enter None.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Repository boundaries
+      options:
+        - label: I will update every affected English/Chinese Markdown pair together.
+          required: true
+        - label: I will preserve `User_Preference_Jiaqi_Zhang_06042026.md` as the unpaired legacy English checkpoint.
+          required: true
+        - label: I will not include Pengfei files or Pengfei-derived material.
+          required: true
+        - label: I will not include credentials, secrets, session data, or real token values.
+          required: true
+        - label: I will use GitHub, not OneDrive, to synchronize active work between devices.
+          required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks or unresolved questions
+      description: Enter None if there are no known unresolved items.
+    validations:
+      required: true
