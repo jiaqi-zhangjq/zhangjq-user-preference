@@ -2,7 +2,7 @@
 
 [简体中文](README.CN.md)
 
-Private, GitHub-first governance for Jiaqi Zhang's user-preference source documents and runtime projections. The repository is `jiaqi-zhangjq/zhangjq-user-preference` and must remain private.
+Public, GitHub-first governance for Jiaqi Zhang's user-preference source documents and runtime projections. The maintained repository is `jiaqi-zhangjq/zhangjq-user-preference`; its pre-publication history remains in a separate private archive.
 
 ## Operating model
 
@@ -32,7 +32,7 @@ The `06042026` file is the only approved historical exception to Markdown pairin
 - Never add Pengfei files or Pengfei-derived material to this repository. This exclusion covers working files, attachments, exports, backups, examples, and copied passages.
 - Do not commit credentials, access keys, secrets, session data, or real token values. Use unmistakable placeholders when an example requires a credential-shaped value.
 - Keep OneDrive metadata, conflict copies, temporary exports, and backup archives outside the working tree.
-- Keep the repository private; do not publish, mirror, fork into a public namespace, or attach repository content to a public issue.
+- Treat every committed file, issue, pull request, workflow log, and artifact as public. Do not add material that has not been approved for public disclosure, and never move private-archive content into a public collaboration surface.
 
 If excluded material is discovered before merge, remove it from the branch and re-run validation. If it has already reached the default branch or remote history, stop further distribution and perform a deliberate repository-history cleanup before resuming normal changes.
 
@@ -48,14 +48,21 @@ Every new or substantively maintained Markdown document must have a synchronized
 ## Change workflow
 
 1. Update the local default branch from GitHub and create a short-lived branch.
-2. On a new clone, enable the versioned pre-commit hook once:
+2. On a new clone, configure the repository-scoped GitHub `noreply` commit address:
+
+   ```bash
+   noreply_email=$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')
+   git config user.email "$noreply_email"
+   ```
+
+3. Enable the versioned pre-commit hook once. It checks the effective author and committer identities before each commit:
 
    ```bash
    git config core.hooksPath .githooks
    ```
 
-3. Make the smallest coherent change. Update every affected language pair and runtime projection in the same branch.
-4. Run the local quality gate:
+4. Make the smallest coherent change. Update every affected language pair and runtime projection in the same branch.
+5. Run the local quality gate:
 
    ```bash
    python3 scripts/repo_check.py
@@ -63,10 +70,10 @@ Every new or substantively maintained Markdown document must have a synchronized
    git diff --check
    ```
 
-5. Open a pull request using the English or Chinese template.
-6. Complete the single-owner self-review, allow the required `docs-quality` check to pass, and resolve every review conversation.
-7. Squash merge the pull request. Do not merge with a failing or missing required check.
-8. Pull the merged default branch on every device before starting the next change there.
+6. Open a pull request using the English or Chinese template.
+7. Complete the single-owner self-review, allow the required `docs-quality` check to pass, and resolve every review conversation.
+8. Squash merge the pull request. Do not merge with a failing or missing required check.
+9. Pull the merged default branch on every device before starting the next change there.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for authoring rules and [REVIEW_PROCESS.md](REVIEW_PROCESS.md) for the review gate.
 
@@ -77,6 +84,7 @@ Protect the default branch with these controls:
 - changes enter through pull requests;
 - required approving-review count: `0`;
 - required status check: `docs-quality`;
+- `docs-quality` scans every commit introduced by a pull request or push for non-`noreply` author or committer email addresses;
 - all review conversations must be resolved before merge; and
 - squash merge is the only permitted merge method.
 

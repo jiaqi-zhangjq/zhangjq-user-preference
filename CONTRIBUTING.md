@@ -2,16 +2,17 @@
 
 [简体中文](CONTRIBUTING.CN.md)
 
-This is a private, single-owner repository. The same workflow applies whether a change begins as a local edit, an issue, or a direct request to the owner.
+This is a public, single-owner repository. The same workflow applies whether a change begins as a local edit, an issue, or a direct request to the owner.
 
 ## Before editing
 
 1. Work from an independent local clone that is not inside a OneDrive-synchronized directory.
 2. Fetch from GitHub and update the local default branch.
-3. On a new clone, run `git config core.hooksPath .githooks` once to enable the versioned pre-commit hook.
-4. Confirm that unrelated local work is preserved before changing files.
-5. Create a short-lived branch with a descriptive name, such as `docs/clarify-evidence-rule` or `chore/update-governance`.
-6. Use only one active editing device for that branch. GitHub is the only channel for moving the branch to another device.
+3. On every new clone, configure the repository-scoped GitHub `noreply` address with `noreply_email=$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')` followed by `git config user.email "$noreply_email"`.
+4. Run `git config core.hooksPath .githooks` once to enable the versioned pre-commit hook, which rejects non-`noreply` effective author or committer identities.
+5. Confirm that unrelated local work is preserved before changing files.
+6. Create a short-lived branch with a descriptive name, such as `docs/clarify-evidence-rule` or `chore/update-governance`.
+7. Use only one active editing device for that branch. GitHub is the only channel for moving the branch to another device.
 
 An issue is optional for a small, already-defined change. Use one of the document-change issue forms when the scope, affected projections, or acceptance criteria need to be settled first.
 
@@ -63,7 +64,8 @@ Do not direct a runtime entry file to import its Chinese review record unless an
 - Never add Pengfei files or Pengfei-derived material. Do not use them as examples, attachments, sources, fixtures, or backup content.
 - Do not add credentials, access keys, secrets, session data, or real token values. Use obvious placeholders such as `<TOKEN>` where a shape example is unavoidable.
 - Do not add OneDrive conflict files, synchronization metadata, exports, or backup archives to the working tree.
-- Do not move repository content into a public repository, public issue, public snippet, or public artifact.
+- Treat repository content and all GitHub collaboration surfaces as public. Do not add personal contact details, non-public third-party or employer information, private-archive material, or any other content that has not been approved for public disclosure.
+- Use the repository-scoped GitHub `noreply` address for every author and committer identity; do not expose a personal or work email in Git history. The hook checks local commits, and required CI independently scans every commit introduced by a pull request or push so that bypassing the hook cannot authorize a merge.
 - Keep changes within the purpose of personal preference governance and its supporting repository controls.
 
 ## Validate locally

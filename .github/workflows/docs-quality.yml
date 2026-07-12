@@ -16,6 +16,52 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - name: Check commit email privacy
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            test -n "$PR_BASE_SHA" && test -n "$PR_HEAD_SHA"
+            commit_range="$PR_BASE_SHA..$PR_HEAD_SHA"
+          else
+            case "$PUSH_BEFORE_SHA" in
+              ''|0000000000000000000000000000000000000000) commit_range="$PUSH_SHA" ;;
+              *) commit_range="$PUSH_BEFORE_SHA..$PUSH_SHA" ;;
+            esac
+          fi
+
+          email_file=$(mktemp)
+          trap 'rm -f "$email_file"' EXIT
+          git log "$commit_range" --format='%ae%n%ce' >"$email_file"
+          if [ ! -s "$email_file" ]; then
+            echo "docs-quality: no commits were available for email validation." >&2
+            exit 1
+          fi
+
+          set +e
+          grep -Ev '^([^[:space:]]+@users\.noreply\.github\.com|noreply@github\.com)$' "$email_file" >/dev/null
+          grep_status=$?
+          set -e
+
+          case "$grep_status" in
+            0)
+              echo "docs-quality: introduced commits must use GitHub noreply author and committer emails." >&2
+              exit 1
+              ;;
+            1) ;;
+            *)
+              echo "docs-quality: commit email validation failed unexpectedly." >&2
+              exit 1
+              ;;
+          esac
 
       - name: Check repository policy
         run: python3 scripts/repo_check.py
